@@ -1,0 +1,41 @@
+import { Router } from "express";
+import { authenticate } from "../middleware/auth.middleware.js";
+import users from "./user.routes.js";
+import students from "./student.routes.js";
+import teachers from "./teacher.routes.js";
+import parents from "./parent.routes.js";
+import classes from "./class.routes.js";
+import subjects from "./subject.routes.js";
+import classSubjects from "./classSubject.routes.js";
+import enrollments from "./enrollment.routes.js";
+import attendance from "./attendance.routes.js";
+import assignments from "./assignment.routes.js";
+import grades from "./grade.routes.js";
+import papers from "./paper.routes.js";
+import conversations from "./conversation.routes.js";
+import announcements from "./announcement.routes.js";
+import staffPayouts from "./staffPayout.routes.js";
+import dashboard from "./dashboard.routes.js";
+import emails from "./email.routes.js";
+
+const r = Router();
+
+r.use(authenticate);                        // everything below requires a JWT
+r.use("/users", users);
+r.use("/students", students);
+r.use("/teachers", teachers);
+r.use("/parents", parents);
+r.use("/classes", classes);
+r.use("/subjects", subjects);
+r.use("/class-subjects", classSubjects);
+r.use("/enrollments", enrollments);
+r.use("/attendance", attendance);
+r.use("/assignments", assignments);
+r.use("/grades", grades);
+r.use("/papers", papers);
+r.use("/conversations", conversations);
+r.use("/announcements", announcements);
+r.use("/payouts", staffPayouts);
+r.use("/dashboard", dashboard);
+r.use("/emails", emails);
+export default r;

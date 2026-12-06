@@ -1,0 +1,35 @@
+import { useEffect } from 'react'
+import { Link } from 'react-router-dom'
+import { MaterialIcon } from '../components/MaterialIcon'
+
+export function SignUpPage() {
+  useEffect(() => {
+    document.title = 'School account access · Little Oak School'
+  }, [])
+
+  return (
+    <main className="grid min-h-screen place-items-center bg-[#f7f8f5] px-5 text-[#26372c]">
+      <section className="w-full max-w-lg rounded-2xl border border-[#e5e9df] bg-white p-8 shadow-sm sm:p-10">
+        <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-[#314b39]">
+          <MaterialIcon>park</MaterialIcon>
+          Little Oak School
+        </Link>
+        <p className="eyebrow mt-8">School account access</p>
+        <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight text-[#253e36]">
+          Accounts are created by the school
+        </h1>
+        <p className="mt-3 text-sm leading-6 text-[#79857b]">
+          Contact a school administrator to create your account. For security,
+          self-service registration is not available.
+        </p>
+        <Link
+          to="/signin"
+          className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#314b39] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#47664e]"
+        >
+          Go to sign in
+          <MaterialIcon className="text-lg">arrow_forward</MaterialIcon>
+        </Link>
+      </section>
+    </main>
+  )
+}

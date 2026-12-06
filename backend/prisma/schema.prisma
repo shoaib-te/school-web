@@ -1,0 +1,420 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  student
+  admin
+  parent
+  teacher
+}
+
+enum FeeAssessmentStatus {
+  pending
+  partial
+  paid
+  overdue
+  waived
+}
+
+enum PaymentIntentStatus {
+  pending
+  processing
+  paid
+  failed
+  cancelled
+}
+
+model User {
+  id                               String               @id @default(uuid())
+  email                            String               @unique
+  fullName                         String?
+  profileImageUrl                  String?
+  passwordHash                     String
+  role                             Role // 💡 Changed from String to your native Role enum
+  createdAt                        DateTime             @default(now())
+  passwordResetTokenHash           String?
+  passwordResetExpiresAt           DateTime?
+  studentAccount                   StudentAccount?
+  teacherAccount                   TeacherAccount?
+  parentAccount                    ParentAccount?
+  papersCreated                    Paper[]              @relation("PaperAdminCreator")
+  papersMarked                     PaperMark[]          @relation("PaperAdminMarker")
+  payoutsReceived                  StaffPayout[]        @relation("PayoutRecipient")
+  payoutsCreated                   StaffPayout[]        @relation("PayoutCreator")
+  webauthnCredentials              WebAuthnCredential[]
+  webauthnChallenge                String?
+  webauthnChallengeType            String?
+  webauthnChallengeExpiresAt       DateTime?
+  conversationsAsFirstParticipant  Conversation[]       @relation("ConversationFirstParticipant")
+  conversationsAsSecondParticipant Conversation[]       @relation("ConversationSecondParticipant")
+  messages                         Message[]
+  announcements                    Announcement[]
+
+  @@map("users")
+}
+
+model StudentAccount {
+  id              String          @id @default(uuid())
+  userId          String          @unique
+  admissionNumber String          @unique
+  dateOfBirth     DateTime
+  user            User            @relation(fields: [userId], references: [id])
+  parents         StudentParent[]
+  enrollments     Enrollment[]
+  feeAssessments  FeeAssessment[]
+  payments        Payment[]
+
+  @@map("student_accounts")
+}
+
+model TeacherAccount {
+  id                String              @id @default(uuid())
+  userId            String              @unique
+  employeeNumber    String              @unique
+  hireDate          DateTime
+  user              User                @relation(fields: [userId], references: [id])
+  classSubjects     ClassSubject[]
+  markedAttendance  Attendance[]        @relation("AttendanceMarker")
+  assignments       Assignment[]        @relation("AssignmentCreator")
+  gradedEntries     Grade[]             @relation("GradeMarker")
+  papersCreated     Paper[]             @relation("PaperCreator")
+  markedPapers      PaperMark[]         @relation("PaperMarker")
+  conversations     Conversation[]
+  attendanceRecords TeacherAttendance[]
+
+  @@map("teacher_accounts")
+}
+
+model ParentAccount {
+  id            String          @id @default(uuid())
+  userId        String          @unique
+  phone         String
+  user          User            @relation(fields: [userId], references: [id])
+  students      StudentParent[]
+  conversations Conversation[]
+
+  @@map("parent_accounts")
+}
+
+model StudentParent {
+  id           String         @id @default(uuid())
+  studentId    String
+  parentId     String
+  relationship String
+  student      StudentAccount @relation(fields: [studentId], references: [id])
+  parent       ParentAccount  @relation(fields: [parentId], references: [id])
+
+  @@unique([studentId, parentId])
+  @@map("student_parents")
+}
+
+model Class {
+  id                  String              @id @default(uuid())
+  name                String
+  gradeLevel          String
+  classSubjects       ClassSubject[]
+  enrollments         Enrollment[]
+  announcementClasses AnnouncementClass[]
+
+  @@map("classes")
+}
+
+model Subject {
+  id            String         @id @default(uuid())
+  name          String
+  code          String         @unique
+  classSubjects ClassSubject[]
+
+  @@map("subjects")
+}
+
+model ClassSubject {
+  id          String         @id @default(uuid())
+  classId     String
+  subjectId   String
+  teacherId   String
+  schoolClass Class          @relation(fields: [classId], references: [id])
+  subject     Subject        @relation(fields: [subjectId], references: [id])
+  teacher     TeacherAccount @relation(fields: [teacherId], references: [id])
+  attendance  Attendance[]
+  assignments Assignment[]
+  papers      Paper[]
+
+  @@unique([classId, subjectId, teacherId])
+  @@map("class_subjects")
+}
+
+model Enrollment {
+  id          String         @id @default(uuid())
+  studentId   String
+  classId     String
+  enrolledAt  DateTime       @default(now())
+  status      String         @default("active")
+  student     StudentAccount @relation(fields: [studentId], references: [id])
+  schoolClass Class          @relation(fields: [classId], references: [id])
+  attendance  Attendance[]
+  grades      Grade[]
+  paperMarks  PaperMark[]
+
+  @@unique([studentId, classId])
+  @@map("enrollments")
+}
+
+model Attendance {
+  id                String          @id @default(uuid())
+  enrollmentId      String
+  classSubjectId    String
+  attendanceDate    DateTime
+  status            String
+  markedByTeacherId String?
+  attendanceMethod  String          @default("manual")
+  enrollment        Enrollment      @relation(fields: [enrollmentId], references: [id])
+  classSubject      ClassSubject    @relation(fields: [classSubjectId], references: [id])
+  markedBy          TeacherAccount? @relation("AttendanceMarker", fields: [markedByTeacherId], references: [id])
+
+  @@unique([enrollmentId, classSubjectId, attendanceDate])
+  @@map("attendance")
+}
+
+model WebAuthnCredential {
+  id           String   @id @default(uuid())
+  userId       String
+  credentialId String   @unique
+  publicKey    String
+  counter      Int      @default(0)
+  transports   String[]
+  createdAt    DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@map("webauthn_credentials")
+}
+
+model TeacherAttendance {
+  id             String         @id @default(uuid())
+  teacherId      String
+  attendanceDate DateTime
+  checkedInAt    DateTime       @default(now())
+  method         String         @default("webauthn")
+  teacher        TeacherAccount @relation(fields: [teacherId], references: [id])
+
+  @@unique([teacherId, attendanceDate])
+  @@map("teacher_attendance")
+}
+
+model Assignment {
+  id                 String         @id @default(uuid())
+  classSubjectId     String
+  createdByTeacherId String
+  title              String
+  description        String
+  assignedAt         DateTime       @default(now())
+  dueAt              DateTime
+  maxPoints          String
+  classSubject       ClassSubject   @relation(fields: [classSubjectId], references: [id])
+  createdBy          TeacherAccount @relation("AssignmentCreator", fields: [createdByTeacherId], references: [id])
+  grades             Grade[]
+
+  @@map("assignments")
+}
+
+model Grade {
+  id                String         @id @default(uuid())
+  assignmentId      String
+  enrollmentId      String
+  gradedByTeacherId String
+  pointsEarned      String
+  feedback          String
+  gradedAt          DateTime       @default(now())
+  assignment        Assignment     @relation(fields: [assignmentId], references: [id])
+  enrollment        Enrollment     @relation(fields: [enrollmentId], references: [id])
+  gradedBy          TeacherAccount @relation("GradeMarker", fields: [gradedByTeacherId], references: [id])
+
+  @@unique([assignmentId, enrollmentId])
+  @@map("grades")
+}
+
+model Paper {
+  id                   String          @id @default(uuid())
+  classSubjectId       String
+  createdByTeacherId   String?
+  createdByAdminUserId String?
+  title                String
+  examDate             DateTime
+  maxMarks             String
+  createdAt            DateTime        @default(now())
+  classSubject         ClassSubject    @relation(fields: [classSubjectId], references: [id])
+  createdBy            TeacherAccount? @relation("PaperCreator", fields: [createdByTeacherId], references: [id])
+  createdByAdmin       User?           @relation("PaperAdminCreator", fields: [createdByAdminUserId], references: [id])
+  marks                PaperMark[]
+
+  @@map("papers")
+}
+
+model PaperMark {
+  id                  String          @id @default(uuid())
+  paperId             String
+  enrollmentId        String
+  markedByTeacherId   String?
+  markedByAdminUserId String?
+  marksObtained       String
+  feedback            String          @default("")
+  markedAt            DateTime        @default(now())
+  paper               Paper           @relation(fields: [paperId], references: [id])
+  enrollment          Enrollment      @relation(fields: [enrollmentId], references: [id])
+  markedBy            TeacherAccount? @relation("PaperMarker", fields: [markedByTeacherId], references: [id])
+  markedByAdmin       User?           @relation("PaperAdminMarker", fields: [markedByAdminUserId], references: [id])
+
+  @@unique([paperId, enrollmentId])
+  @@map("paper_marks")
+}
+
+model Conversation {
+  id                  String          @id @default(uuid())
+  parentId            String?
+  teacherId           String?
+  firstParticipantId  String?
+  secondParticipantId String?
+  createdAt           DateTime        @default(now())
+  parent              ParentAccount?  @relation(fields: [parentId], references: [id])
+  teacher             TeacherAccount? @relation(fields: [teacherId], references: [id])
+  firstParticipant    User?           @relation("ConversationFirstParticipant", fields: [firstParticipantId], references: [id])
+  secondParticipant   User?           @relation("ConversationSecondParticipant", fields: [secondParticipantId], references: [id])
+  messages            Message[]
+
+  @@index([firstParticipantId])
+  @@index([secondParticipantId])
+  @@map("conversations")
+}
+
+model Message {
+  id             String       @id @default(uuid())
+  conversationId String
+  senderUserId   String
+  body           String
+  sentAt         DateTime     @default(now())
+  readAt         DateTime?
+  conversation   Conversation @relation(fields: [conversationId], references: [id])
+  sender         User         @relation(fields: [senderUserId], references: [id])
+
+  @@map("messages")
+}
+
+model Announcement {
+  id              String              @id @default(uuid())
+  createdByUserId String
+  title           String
+  body            String
+  publishedAt     DateTime            @default(now())
+  createdBy       User                @relation(fields: [createdByUserId], references: [id])
+  classes         AnnouncementClass[]
+
+  @@map("announcements")
+}
+
+model AnnouncementClass {
+  id             String       @id @default(uuid())
+  announcementId String
+  classId        String
+  announcement   Announcement @relation(fields: [announcementId], references: [id])
+  schoolClass    Class        @relation(fields: [classId], references: [id])
+
+  @@unique([announcementId, classId])
+  @@map("announcement_classes")
+}
+
+model FeeType {
+  id             String          @id @default(uuid()) @db.Uuid
+  name           String          @unique
+  description    String          @default("")
+  feeAssessments FeeAssessment[]
+
+  @@map("fee_types")
+}
+
+model FeeAssessment {
+  id          String              @id @default(uuid()) @db.Uuid
+  studentId   String
+  feeTypeId   String              @db.Uuid
+  amount      Decimal             @db.Decimal(12, 2)
+  dueDate     DateTime            @db.Date
+  status      FeeAssessmentStatus @default(pending)
+  student     StudentAccount      @relation(fields: [studentId], references: [id])
+  feeType     FeeType             @relation(fields: [feeTypeId], references: [id])
+  allocations PaymentAllocation[]
+
+  @@index([studentId, dueDate])
+  @@index([feeTypeId])
+  @@map("fee_assessments")
+}
+
+model Payment {
+  id            String              @id @default(uuid()) @db.Uuid
+  studentId     String
+  amount        Decimal             @db.Decimal(12, 2)
+  paidAt        DateTime            @default(now())
+  paymentMethod String
+  reference     String
+  student       StudentAccount      @relation(fields: [studentId], references: [id])
+  allocations   PaymentAllocation[]
+  intents       PaymentIntent[]
+
+  @@index([studentId, paidAt])
+  @@map("payments")
+}
+
+model PaymentIntent {
+  id                    String              @id @default(uuid()) @db.Uuid
+  studentId             String
+  feeAssessmentIds      String[]            @db.Uuid
+  amountPaise           Int
+  provider              String
+  providerTransactionId String?
+  status                PaymentIntentStatus @default(pending)
+  paymentId             String?             @db.Uuid
+  payment               Payment?            @relation(fields: [paymentId], references: [id], onDelete: SetNull)
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @updatedAt
+
+  @@index([studentId, status])
+  @@index([provider, providerTransactionId])
+  @@map("payment_intents")
+}
+
+model StaffPayout {
+  id              String   @id @default(uuid())
+  recipientUserId String
+  recipientRole   String
+  amount          String
+  paymentMethod   String
+  reference       String
+  paidAt          DateTime @default(now())
+  note            String?
+  createdByUserId String
+  createdAt       DateTime @default(now())
+  recipient       User     @relation("PayoutRecipient", fields: [recipientUserId], references: [id])
+  createdBy       User     @relation("PayoutCreator", fields: [createdByUserId], references: [id])
+
+  @@unique([recipientUserId, reference])
+  @@index([recipientRole, paidAt])
+  @@map("staff_payouts")
+}
+
+model PaymentAllocation {
+  id              String        @id @default(uuid()) @db.Uuid
+  paymentId       String        @db.Uuid
+  feeAssessmentId String        @db.Uuid
+  allocatedAmount Decimal       @db.Decimal(12, 2)
+  payment         Payment       @relation(fields: [paymentId], references: [id])
+  feeAssessment   FeeAssessment @relation(fields: [feeAssessmentId], references: [id])
+
+  @@unique([paymentId, feeAssessmentId])
+  @@index([feeAssessmentId])
+  @@map("payment_allocations")
+}

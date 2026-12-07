@@ -235,7 +235,7 @@ function PaperManagementWorkspace({ role }: { role: 'Administrator' | 'Teacher' 
             <input name="maxMarks" type="number" min="0.01" step="0.01" required className="mt-1.5 block w-full rounded-lg border border-[#e5e9df] px-3 py-2.5 text-xs font-normal" />
           </label>
           {classesError && <p role="alert" className="text-xs text-red-700 sm:col-span-2">{getApiErrorMessage(classesError)}</p>}
-          <button type="submit" disabled={creating || classSubjects.length === 0} className="w-fit rounded-lg bg-[#314b39] px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-60 sm:col-span-2">
+          <button type="submit" disabled={creating || classSubjects.length === 0} className="w-fit rounded-lg bg-[#202924] px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-60 sm:col-span-2">
             {creating ? 'Creating paper…' : 'Create paper'}
           </button>
         </form>
@@ -295,7 +295,7 @@ function PaperManagementWorkspace({ role }: { role: 'Administrator' | 'Teacher' 
               })}
               {formError && <p role="alert" className="text-xs text-red-700">{formError}</p>}
               {formSuccess && <p role="status" className="text-xs text-[#426645]">{formSuccess}</p>}
-              <button type="submit" disabled={saving} className="w-fit rounded-lg bg-[#314b39] px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-60">
+              <button type="submit" disabled={saving} className="w-fit rounded-lg bg-[#202924] px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-60">
                 {saving ? 'Saving marks…' : 'Save marks'}
               </button>
             </form>

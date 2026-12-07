@@ -17,16 +17,16 @@ function AuthPageFrame({
   children: ReactNode
 }) {
   return (
-    <main className="grid min-h-screen place-items-center bg-[#f7f8f5] px-5 py-10 text-[#26372c]">
-      <section className="w-full max-w-md rounded-2xl border border-[#e5e9df] bg-white p-7 shadow-sm sm:p-9">
-        <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-[#314b39]">
+    <main className="grid min-h-screen place-items-center bg-[#faf8f2] px-5 py-10 text-[#202924]">
+      <section className="w-full max-w-md rounded-2xl border border-[#dce5b9] bg-white p-7 shadow-[0_12px_36px_rgba(37,62,54,.1)] sm:p-9">
+        <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-[#202924]">
           <MaterialIcon>park</MaterialIcon>
           Little Oak School
         </Link>
-        <h1 className="mt-8 font-display text-3xl font-semibold tracking-tight text-[#253e36]">
+        <h1 className="mt-8 font-display text-3xl font-semibold tracking-tight text-[#202924]">
           {title}
         </h1>
-        <p className="mt-2 text-sm leading-6 text-[#79857b]">{description}</p>
+        <p className="mt-2 text-sm leading-6 text-[#59625b]">{description}</p>
         {children}
       </section>
     </main>
@@ -60,12 +60,12 @@ export function ForgotPasswordPage() {
       description="Enter the email address linked to your school account. If it matches, we’ll email you a reset link."
     >
       {submitted ? (
-        <p role="status" className="mt-6 rounded-xl bg-[#edf2e8] px-4 py-3 text-sm leading-6 text-[#526357]">
+        <p role="status" className="mt-6 rounded-xl bg-[#dce5b9] px-4 py-3 text-sm leading-6 text-[#202924]">
           If an account exists for that email, a password reset link will be sent. Check your inbox.
         </p>
       ) : (
         <form onSubmit={submit} className="mt-6 space-y-4">
-          <label className="block text-xs font-semibold text-[#48574b]">
+          <label className="block text-xs font-semibold text-[#202924]">
             Email address
             <input
               type="email"
@@ -75,7 +75,7 @@ export function ForgotPasswordPage() {
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="you@littleoak.edu"
-              className="mt-2 w-full rounded-xl border border-[#e2e7dd] bg-white px-4 py-3.5 text-sm font-normal outline-none transition focus:border-[#8fa98e]"
+              className="mt-2 w-full rounded-xl border border-[#dce5b9] bg-white px-4 py-3.5 text-sm font-normal outline-none transition focus:border-[#253e36]"
             />
           </label>
           {error && (
@@ -86,15 +86,15 @@ export function ForgotPasswordPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full rounded-xl bg-[#314b39] px-4 py-3.5 text-sm font-semibold text-white transition hover:bg-[#47664e] disabled:opacity-60"
+            className="w-full rounded-xl bg-[#202924] px-4 py-3.5 text-sm font-semibold text-white transition hover:bg-[#3d6052] disabled:opacity-60"
           >
             {isLoading ? 'Sending…' : 'Send reset link'}
           </button>
         </form>
       )}
-      <p className="mt-6 text-center text-sm text-[#718073]">
+      <p className="mt-6 text-center text-sm text-[#59625b]">
         Remember your password?{' '}
-        <Link to="/signin" className="font-semibold text-[#314b39] underline underline-offset-4">
+        <Link to="/signin" className="font-semibold text-[#202924] underline decoration-[#253e36] underline-offset-4">
           Sign in
         </Link>
       </p>
@@ -139,7 +139,7 @@ export function ResetPasswordPage() {
       description="Choose a new password with at least 8 characters."
     >
       {completed ? (
-        <p role="status" className="mt-6 rounded-xl bg-[#edf2e8] px-4 py-3 text-sm leading-6 text-[#526357]">
+        <p role="status" className="mt-6 rounded-xl bg-[#dce5b9] px-4 py-3 text-sm leading-6 text-[#202924]">
           Your password has been reset. You can now sign in with the new password.
         </p>
       ) : !token ? (
@@ -148,7 +148,7 @@ export function ResetPasswordPage() {
         </p>
       ) : (
         <form onSubmit={submit} className="mt-6 space-y-4">
-          <label className="block text-xs font-semibold text-[#48574b]">
+          <label className="block text-xs font-semibold text-[#202924]">
             New password
             <input
               name="newPassword"
@@ -156,10 +156,10 @@ export function ResetPasswordPage() {
               required
               minLength={8}
               autoComplete="new-password"
-              className="mt-2 w-full rounded-xl border border-[#e2e7dd] bg-white px-4 py-3.5 text-sm font-normal outline-none transition focus:border-[#8fa98e]"
+              className="mt-2 w-full rounded-xl border border-[#dce5b9] bg-white px-4 py-3.5 text-sm font-normal outline-none transition focus:border-[#253e36]"
             />
           </label>
-          <label className="block text-xs font-semibold text-[#48574b]">
+          <label className="block text-xs font-semibold text-[#202924]">
             Confirm new password
             <input
               name="confirmPassword"
@@ -167,7 +167,7 @@ export function ResetPasswordPage() {
               required
               minLength={8}
               autoComplete="new-password"
-              className="mt-2 w-full rounded-xl border border-[#e2e7dd] bg-white px-4 py-3.5 text-sm font-normal outline-none transition focus:border-[#8fa98e]"
+              className="mt-2 w-full rounded-xl border border-[#dce5b9] bg-white px-4 py-3.5 text-sm font-normal outline-none transition focus:border-[#253e36]"
             />
           </label>
           {error && (
@@ -178,14 +178,14 @@ export function ResetPasswordPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full rounded-xl bg-[#314b39] px-4 py-3.5 text-sm font-semibold text-white transition hover:bg-[#47664e] disabled:opacity-60"
+            className="w-full rounded-xl bg-[#202924] px-4 py-3.5 text-sm font-semibold text-white transition hover:bg-[#3d6052] disabled:opacity-60"
           >
             {isLoading ? 'Updating…' : 'Reset password'}
           </button>
         </form>
       )}
-      <p className="mt-6 text-center text-sm text-[#718073]">
-        <Link to="/signin" className="font-semibold text-[#314b39] underline underline-offset-4">
+      <p className="mt-6 text-center text-sm text-[#59625b]">
+        <Link to="/signin" className="font-semibold text-[#202924] underline decoration-[#253e36] underline-offset-4">
           Back to sign in
         </Link>
       </p>

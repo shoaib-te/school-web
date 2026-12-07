@@ -190,7 +190,7 @@ export function MessagesPage({ role }: { role: UserRole }) {
       <div className="grid h-[min(72vh,760px)] min-h-130 grid-cols-1 md:grid-cols-[300px_minmax(0,1fr)]">
         <aside className={`min-h-0 flex-col border-r border-[#e9ede5] ${selectedContact ? 'hidden md:flex' : 'flex'}`}>
           <div className="border-b border-[#edf0e9] px-4 py-4">
-            <h1 className="font-display text-xl font-semibold text-[#253e36]">Messages</h1>
+            <h1 className="font-display text-xl font-semibold text-[#202924]">Messages</h1>
             <p className="mt-1 text-[10px] text-[#89948a]">All school users</p>
           </div>
           <div className="border-b border-[#edf0e9] px-4 py-3">
@@ -226,7 +226,7 @@ export function MessagesPage({ role }: { role: UserRole }) {
                   aria-current={contact.conversationId === selectedConversationId ? 'true' : undefined}
                   className={`flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-[#f6f8f3] ${contact.conversationId === selectedConversationId ? 'bg-[#edf2e8]' : ''}`}
                 >
-                  <span className="avatar size-10! border-0! bg-[#dce5b9] text-[11px] text-[#344a37]">
+                  <span className="avatar size-10! border-0! bg-[#f3a077] text-[11px] text-[#202924]">
                     {initials(contact.name)}
                   </span>
                   <span className="min-w-0 flex-1">
@@ -261,7 +261,7 @@ export function MessagesPage({ role }: { role: UserRole }) {
                 >
                   <MaterialIcon>arrow_back</MaterialIcon>
                 </button>
-                <span className="avatar size-10! border-0! bg-[#dce5b9] text-[11px] text-[#344a37]">
+                <span className="avatar size-10! border-0! bg-[#f3a077] text-[11px] text-[#202924]">
                   {initials(selectedContact.name)}
                 </span>
                 <div className="min-w-0 flex-1">
@@ -316,7 +316,7 @@ export function MessagesPage({ role }: { role: UserRole }) {
                   type="submit"
                   disabled={!draft.trim() || mutationState.isLoading}
                   aria-label="Send message"
-                  className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#314b39] text-white transition hover:bg-[#47664e] disabled:cursor-not-allowed disabled:opacity-45"
+                  className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#202924] text-white transition hover:bg-[#3d6052] disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   <MaterialIcon className="text-[19px]">send</MaterialIcon>
                 </button>

@@ -283,7 +283,7 @@ export function ClassesPage({ role }: { role: UserRole }) {
             onClick={() => switchTab(tab)}
             className={`rounded-xl px-4 py-2.5 text-xs font-semibold capitalize transition ${
               activeTab === tab
-                ? 'bg-[#314b39] text-white'
+                ? 'bg-[#202924] text-white'
                 : 'border border-[#e5e9df] bg-white text-[#657367] hover:bg-[#f1f4ed]'
             }`}
           >
@@ -584,7 +584,7 @@ export function ClassesPage({ role }: { role: UserRole }) {
               <button
                 type="submit"
                 disabled={mutationState.isLoading}
-                className="rounded-lg bg-[#314b39] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#47664e] disabled:opacity-60"
+                className="rounded-lg bg-[#202924] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#3d6052] disabled:opacity-60"
               >
                 {mutationState.isLoading ? 'Saving…' : editingClass ? 'Save changes' : 'Create class'}
               </button>
@@ -634,7 +634,7 @@ export function ClassesPage({ role }: { role: UserRole }) {
               <button
                 type="submit"
                 disabled={mutationState.isLoading}
-                className="rounded-lg bg-[#314b39] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#47664e] disabled:opacity-60"
+                className="rounded-lg bg-[#202924] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#3d6052] disabled:opacity-60"
               >
                 {mutationState.isLoading ? 'Saving…' : editingSubject ? 'Save changes' : 'Create subject'}
               </button>
@@ -728,7 +728,7 @@ export function ClassesPage({ role }: { role: UserRole }) {
               <button
                 type="submit"
                 disabled={mutationState.isLoading || subjectsLoading || teachersLoading || !subjects.length || !teachers.length}
-                className="rounded-lg bg-[#314b39] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#47664e] disabled:opacity-60"
+                className="rounded-lg bg-[#202924] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#3d6052] disabled:opacity-60"
               >
                 {mutationState.isLoading ? 'Assigning…' : 'Assign subject'}
               </button>

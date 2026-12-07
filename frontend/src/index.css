@@ -14,6 +14,16 @@
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
   background: #faf8f2;
+
+  --figma-cream: #faf8f2;
+  --figma-forest: #253e36;
+  --figma-forest-dark: #1c3029;
+  --figma-ink: #202924;
+  --figma-peach: #f3a077;
+  --figma-sage: #dce5b9;
+  --figma-blue: #c7d8f3;
+  --figma-coral: #df8464;
+  --figma-muted: #59625b;
 }
 
 body {
@@ -28,7 +38,7 @@ a {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid #df8464;
+  outline: 2px solid #253e36;
   outline-offset: 4px;
 }
 
@@ -53,7 +63,7 @@ button:focus-visible {
   position: relative;
   font-size: 13px;
   font-weight: 600;
-  color: #39463e;
+  color: #202924;
   transition: color 180ms ease;
 }
 
@@ -63,7 +73,7 @@ button:focus-visible {
   bottom: -7px;
   left: 0;
   height: 1px;
-  background: #ec8865;
+  background: #253e36;
   content: "";
   transform: scaleX(0);
   transform-origin: left;
@@ -71,7 +81,7 @@ button:focus-visible {
 }
 
 .nav-link:hover {
-  color: #c56b4b;
+  color: #202924;
 }
 
 .nav-link:hover::after {
@@ -79,7 +89,7 @@ button:focus-visible {
 }
 
 .eyebrow {
-  color: #48644c;
+  color: #202924;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -94,7 +104,7 @@ button:focus-visible {
   justify-content: center;
   border: 2px solid #faf8f2;
   border-radius: 9999px;
-  color: #253e36;
+  color: #202924;
   font-family: var(--font-display);
   font-size: 14px;
   font-weight: 600;

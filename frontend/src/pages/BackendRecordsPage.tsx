@@ -436,7 +436,7 @@ export function BackendRecordsPage({ role }: { role: UserRole }) {
               <button
                 type="submit"
                 disabled={mutationState.isLoading}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#314b39] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#47664e] disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#202924] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#3d6052] disabled:opacity-60"
               >
                 <MaterialIcon className="text-base">{editing ? 'save' : 'add'}</MaterialIcon>
                 {mutationState.isLoading ? 'Saving…' : editing ? 'Save changes' : 'Create record'}

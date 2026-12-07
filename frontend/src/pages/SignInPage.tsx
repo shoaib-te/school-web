@@ -35,10 +35,10 @@ export function SignInPage() {
   }
 
   return (
-    <main className="grid min-h-screen bg-[#f7f8f5] text-[#26372c] lg:grid-cols-[1fr_1fr]">
-      <section className="relative hidden overflow-hidden bg-[#20362d] p-12 text-white lg:flex lg:flex-col lg:justify-between xl:p-16">
+    <main className="grid min-h-screen bg-[#faf8f2] text-[#202924] lg:grid-cols-[1fr_1fr]">
+      <section className="relative hidden overflow-hidden bg-[#253e36] p-12 text-white lg:flex lg:flex-col lg:justify-between xl:p-16">
         <Link to="/" className="flex items-center gap-3 self-start">
-          <span className="flex size-11 items-center justify-center rounded-full bg-[#f3a077] text-[#20362d]">
+          <span className="flex size-11 items-center justify-center rounded-full bg-[#f3a077] text-[#202924]">
             <MaterialIcon>park</MaterialIcon>
           </span>
           <span className="font-display text-2xl font-bold tracking-tight">
@@ -46,7 +46,7 @@ export function SignInPage() {
           </span>
         </Link>
         <div className="relative z-10 max-w-lg">
-          <p className="text-xs font-bold tracking-[.2em] text-[#dce5b9] uppercase">
+          <p className="text-xs font-bold tracking-[.2em] text-[#c8d8ad] uppercase">
             A place to grow, together
           </p>
           <h1 className="mt-5 font-display text-5xl leading-tight font-semibold tracking-tight">
@@ -65,23 +65,23 @@ export function SignInPage() {
         <div className="w-full max-w-md">
           <Link
             to="/"
-            className="mb-10 inline-flex items-center gap-2 text-xs font-semibold text-[#718073] hover:text-[#314b39] lg:hidden"
+            className="mb-10 inline-flex items-center gap-2 text-xs font-semibold text-[#59625b] hover:text-[#202924] lg:hidden"
           >
             <MaterialIcon className="text-lg">park</MaterialIcon>
             Little Oak School
           </Link>
           <p className="eyebrow">School community</p>
-          <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight text-[#253e36]">
+          <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight text-[#202924]">
             Sign in
           </h2>
-          <p className="mt-2 text-sm leading-6 text-[#79857b]">
+          <p className="mt-2 text-sm leading-6 text-[#59625b]">
             Sign in with your school account.
           </p>
 
           <div className="mt-5 text-right">
             <Link
               to="/forgot-password"
-              className="text-xs font-semibold text-[#314b39] underline underline-offset-4"
+              className="text-xs font-semibold text-[#202924] underline decoration-[#253e36] underline-offset-4"
             >
               Forgot password?
             </Link>
@@ -89,7 +89,7 @@ export function SignInPage() {
 
           <form onSubmit={signIn} className="mt-8 space-y-5">
             <label className="block">
-              <span className="mb-2 block text-xs font-semibold text-[#48574b]">
+              <span className="mb-2 block text-xs font-semibold text-[#202924]">
                 Email address
               </span>
               <input
@@ -98,11 +98,11 @@ export function SignInPage() {
                 required
                 autoComplete="email"
                 placeholder="you@littleoak.edu"
-                className="w-full rounded-xl border border-[#e2e7dd] bg-white px-4 py-3.5 text-sm outline-none transition focus:border-[#8fa98e]"
+                className="w-full rounded-xl border border-[#dce5b9] bg-white px-4 py-3.5 text-sm outline-none transition focus:border-[#253e36]"
               />
             </label>
             <label className="block">
-              <span className="mb-2 block text-xs font-semibold text-[#48574b]">
+              <span className="mb-2 block text-xs font-semibold text-[#202924]">
                 Password
               </span>
               <input
@@ -111,7 +111,7 @@ export function SignInPage() {
                 required
                 autoComplete="current-password"
                 placeholder="Enter your password"
-                className="w-full rounded-xl border border-[#e2e7dd] bg-white px-4 py-3.5 text-sm outline-none transition focus:border-[#8fa98e]"
+                className="w-full rounded-xl border border-[#dce5b9] bg-white px-4 py-3.5 text-sm outline-none transition focus:border-[#253e36]"
               />
             </label>
             {error && (
@@ -122,22 +122,22 @@ export function SignInPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#314b39] px-4 py-3.5 text-sm font-semibold text-white transition hover:bg-[#47664e] disabled:cursor-wait disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#202924] px-4 py-3.5 text-sm font-semibold text-white transition hover:bg-[#3d6052] disabled:cursor-wait disabled:opacity-60"
             >
               {submitting ? 'Signing in…' : 'Sign in'}
               <MaterialIcon className="text-lg">arrow_forward</MaterialIcon>
             </button>
           </form>
 
-          <p className="mt-6 rounded-xl bg-[#edf2e8] px-4 py-3 text-[11px] leading-5 text-[#637263]">
+          <p className="mt-6 rounded-xl bg-[#dce5b9] px-4 py-3 text-[11px] leading-5 text-[#59625b]">
             Your account is authenticated by the school server. Administrator
             access is required to create student, teacher, or parent records.
           </p>
-          <p className="mt-6 text-center text-sm text-[#718073]">
+          <p className="mt-6 text-center text-sm text-[#59625b]">
             Need an account?{' '}
             <Link
               to="/signup"
-              className="font-semibold text-[#314b39] underline underline-offset-4"
+              className="font-semibold text-[#202924] underline decoration-[#253e36] underline-offset-4"
             >
               Contact your administrator
             </Link>

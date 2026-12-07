@@ -197,7 +197,7 @@ function StudentFeeCheckout() {
               <button
                 type="submit"
                 disabled={startingCheckout || totalOutstanding <= 0}
-                className="w-fit rounded-lg bg-[#314b39] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#47664e] disabled:opacity-60 sm:col-span-2"
+                className="w-fit rounded-lg bg-[#202924] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#3d6052] disabled:opacity-60 sm:col-span-2"
               >
                 {startingCheckout ? 'Connecting to provider…' : `Continue to payment · ${formatPKR(totalOutstanding)}`}
               </button>
@@ -271,7 +271,7 @@ function AdminStaffPayouts() {
 
   return (
     <Panel title="Staff and parent payouts" subtitle="Record completed cash, bank, or cheque payments made outside the portal">
-      <form onSubmit={submitPayout} className="mb-5 grid gap-3 rounded-xl bg-[#f7f8f5] p-4 sm:grid-cols-2 lg:grid-cols-3">
+      <form onSubmit={submitPayout} className="mb-5 grid gap-3 rounded-xl bg-[#dce5b9] p-4 sm:grid-cols-2 lg:grid-cols-3">
         <label className="text-[11px] font-semibold text-[#526357]">
           Recipient type
           <select
@@ -353,7 +353,7 @@ function AdminStaffPayouts() {
         <button
           type="submit"
           disabled={savingPayout || recipients.length === 0}
-          className="w-fit rounded-lg bg-[#314b39] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#47664e] disabled:opacity-60 sm:col-span-2 lg:col-span-3"
+          className="w-fit rounded-lg bg-[#202924] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#3d6052] disabled:opacity-60 sm:col-span-2 lg:col-span-3"
         >
           {savingPayout ? 'Saving payout record…' : 'Record completed payout'}
         </button>
@@ -442,14 +442,14 @@ function AdminFeeRecords() {
               setFeeTypeError('')
               setCreatingFeeType((open) => !open)
             }}
-            className="rounded-lg bg-[#314b39] px-3 py-2 text-[10px] font-semibold text-white hover:bg-[#47664e]"
+            className="rounded-lg bg-[#202924] px-3 py-2 text-[10px] font-semibold text-white hover:bg-[#3d6052]"
           >
             {creatingFeeType ? 'Cancel' : 'Add fee type'}
           </button>
         }
       >
         {creatingFeeType && (
-          <form onSubmit={submitFeeType} className="mb-4 grid gap-3 rounded-xl bg-[#f7f8f5] p-4 sm:grid-cols-2">
+          <form onSubmit={submitFeeType} className="mb-4 grid gap-3 rounded-xl bg-[#dce5b9] p-4 sm:grid-cols-2">
             <label className="text-[11px] font-semibold text-[#526357]">
               Fee name
               <input
@@ -473,7 +473,7 @@ function AdminFeeRecords() {
             <button
               type="submit"
               disabled={savingFeeType}
-              className="w-fit rounded-lg bg-[#314b39] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#47664e] disabled:opacity-60 sm:col-span-2"
+              className="w-fit rounded-lg bg-[#202924] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#3d6052] disabled:opacity-60 sm:col-span-2"
             >
               {savingFeeType ? 'Saving…' : 'Create fee type'}
             </button>

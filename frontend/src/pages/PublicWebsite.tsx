@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, type Variants } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { fadeUp, staggerIn } from '../lib/motion'
@@ -27,7 +27,7 @@ const programs = [
     ages: 'AGES 6–10',
     description:
       'Growing curious minds through hands-on learning and meaningful connection.',
-    color: '#dce5b9',
+    color: '#e0e6d7',
     icon: '✺',
   },
   {
@@ -36,10 +36,42 @@ const programs = [
     ages: 'ALL AGES',
     description:
       'Art, nature, movement, and more room to discover what makes them shine.',
-    color: '#c7d8f3',
+    color: '#F2EBF8',
     icon: '✦',
   },
 ]
+
+const headingReveal: Variants = {
+  hidden: { opacity: 0, y: 22, filter: 'blur(6px)' },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: 'blur(0px)',
+    transition: { duration: 0.62, ease: [0.22, 1, 0.36, 1] },
+  },
+}
+
+const cardDrift: Variants = {
+  hidden: { opacity: 0, x: 10, y: 24, scale: 0.985, rotate: 1 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    y: 0,
+    scale: 1,
+    rotate: 0,
+    transition: { duration: 0.58, ease: [0.22, 1, 0.36, 1] },
+  },
+}
+
+const badgePop: Variants = {
+  hidden: { opacity: 0, scale: 0.72, rotate: -10 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    rotate: 0,
+    transition: { type: 'spring', stiffness: 340, damping: 18 },
+  },
+}
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return (
@@ -72,7 +104,7 @@ function Logo({ light = false }: { light?: boolean }) {
       }`}
       aria-label="Little Oak School, back to top"
     >
-      <span className="relative flex size-10 shrink-0 items-center justify-center rounded-full bg-[#f3a077] text-[#202924]">
+      <span className="relative flex size-10 shrink-0 items-center justify-center rounded-full bg-[#f3a077] text-[#202924] shadow-[0_0_24px_rgba(37,62,54,.16)]">
         <svg
           aria-hidden="true"
           width="27"
@@ -128,7 +160,7 @@ export function PublicWebsite() {
   return (
     <div
       id="top"
-      className="min-h-screen overflow-hidden bg-[#faf8f2] text-[#202924]"
+      className="public-site min-h-screen overflow-hidden bg-[#faf8f2] text-[#202924]"
     >
       <motion.div
         initial={{ opacity: 0, y: -16 }}
@@ -139,7 +171,7 @@ export function PublicWebsite() {
         Now welcoming new families for the upcoming school year
         <a
           href="#admissions"
-          className="ml-1 underline underline-offset-4 hover:text-[#446045]"
+          className="ml-1 underline underline-offset-4 hover:text-[#202924]"
         >
           Explore admissions <span aria-hidden="true">↗</span>
         </a>
@@ -179,7 +211,7 @@ export function PublicWebsite() {
           </motion.div>
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full border border-[#202924]/20 lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full border border-[#f3a077]/60 lg:hidden"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
@@ -221,14 +253,14 @@ export function PublicWebsite() {
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.22, ease: 'easeInOut' }}
               aria-label="Mobile navigation"
-              className="absolute inset-x-0 top-full flex flex-col gap-1 overflow-hidden border-b border-[#202924]/10 bg-[#faf8f2] px-6 py-5 shadow-xl lg:hidden"
+              className="absolute inset-x-0 top-full flex flex-col gap-1 overflow-hidden border-b border-[#f3a077]/40 bg-[#faf8f2] px-6 py-5 shadow-[0_18px_40px_rgba(32,41,36,.12)] lg:hidden"
             >
               {sectionLinks.map(([label, href]) => (
                 <motion.a
                   key={href}
                   href={href}
                   onClick={closeMenu}
-                  className="rounded-xl px-3 py-3 text-base font-medium hover:bg-[#e8eee0]"
+                  className="rounded-xl px-3 py-3 text-base font-medium transition hover:bg-[#dce5b9]"
                   whileHover={{ x: 4 }}
                 >
                   {label}
@@ -237,14 +269,14 @@ export function PublicWebsite() {
               <Link
                 to="/signin"
                 onClick={closeMenu}
-                className="mt-2 rounded-full border border-[#253e36]/20 px-5 py-3 text-center font-semibold"
+                className="mt-2 rounded-full border border-[#f3a077]/60 px-5 py-3 text-center font-semibold"
               >
                 Open school portal
               </Link>
               <a
                 href="mailto:hello@littleoak.school?subject=School%20visit%20inquiry"
                 onClick={closeMenu}
-                className="mt-2 rounded-full bg-[#253e36] px-5 py-3 text-center font-semibold text-white"
+                className="mt-2 rounded-full bg-[#202924] px-5 py-3 text-center font-semibold text-white"
               >
                 Come say hello
               </a>
@@ -261,18 +293,18 @@ export function PublicWebsite() {
             initial="hidden"
             animate="visible"
           >
-            <motion.div variants={fadeUp} className="mb-7 inline-flex items-center gap-2.5 text-[11px] font-bold tracking-[0.2em] text-[#48644c] uppercase">
-              <span className="h-px w-7 bg-[#48644c]" />
+            <motion.div variants={fadeUp} className="mb-7 inline-flex items-center gap-2.5 text-[11px] font-bold tracking-[0.2em] text-[#202924] uppercase">
+              <span className="h-px w-7 bg-[#253e36]" />
               A place to grow, together
             </motion.div>
             <motion.h1 variants={fadeUp} className="font-display text-[clamp(3.8rem,6.1vw,6.9rem)] leading-[0.97] tracking-[-0.065em]">
               A little wonder
               <br />
               goes a{' '}
-              <span className="relative inline-block text-[#ec8865] italic">
+              <span className="relative inline-block text-[#253e36] italic">
                 long way.
                 <svg
-                  className="absolute -bottom-3 left-1 w-[95%] text-[#ec8865]"
+                  className="absolute -bottom-3 left-1 w-[95%] text-[#253e36]"
                   viewBox="0 0 350 18"
                   fill="none"
                   preserveAspectRatio="none"
@@ -301,16 +333,16 @@ export function PublicWebsite() {
               </a>
               <a
                 href="#programs"
-                className="text-[13px] font-semibold underline decoration-[#ec8865] decoration-2 underline-offset-6 hover:text-[#c56b4b]"
+                className="text-[13px] font-semibold underline decoration-[#253e36] decoration-2 underline-offset-6 hover:text-[#202924]"
               >
                 Explore programs
               </a>
             </motion.div>
             <motion.div variants={fadeUp} className="mt-15 flex items-center gap-4 border-t border-[#202924]/15 pt-6 sm:mt-16">
               <div className="flex -space-x-2.5" aria-hidden="true">
-                <span className="avatar bg-[#b8cbb4]">A</span>
-                <span className="avatar bg-[#edc5a5]">M</span>
-                <span className="avatar bg-[#c3cbe2]">J</span>
+                <span className="avatar bg-[#dce5b9]">A</span>
+                <span className="avatar bg-[#c7d8f3]">M</span>
+                <span className="avatar bg-[#c7d8f3]">J</span>
               </div>
               <p className="text-[12px] leading-5 text-[#59625b]">
                 <strong className="block text-[13px] text-[#202924]">
@@ -327,10 +359,10 @@ export function PublicWebsite() {
             transition={{ duration: 0.7, delay: 0.25, ease: 'easeOut' }}
           >
             <div
-              className="absolute -top-7 -right-5 hidden size-45 rounded-full border-[23px] border-[#e9eecf] lg:block"
+              className="absolute -top-7 -right-5 hidden size-45 rounded-full border-[23px] border-[#e0e6d7] lg:block"
               aria-hidden="true"
             />
-            <div className="relative aspect-[1.14] overflow-hidden rounded-[48%_48%_43%_43%/42%_42%_24%_24%] bg-[#dce5b9] sm:aspect-[1.16]">
+            <div className="relative aspect-[1.14] overflow-hidden rounded-[48%_48%_43%_43%/42%_42%_24%_24%] bg-[#e0e6d7] sm:aspect-[1.16]">
               <img
                 src={photos.hero}
                 alt="Children learning together in a classroom"
@@ -338,7 +370,7 @@ export function PublicWebsite() {
                 fetchPriority="high"
               />
             </div>
-            <div className="absolute -bottom-9 -left-4 flex size-31 -rotate-12 flex-col items-center justify-center rounded-full bg-[#f1a178] text-center text-[#253e36] shadow-[0_12px_25px_rgba(32,41,36,.09)] sm:-left-8 sm:size-38">
+            <div className="absolute -bottom-9 -left-4 flex size-31 -rotate-12 flex-col items-center justify-center rounded-full bg-[#f3a077] text-center text-[#202924] shadow-[0_12px_25px_rgba(32,41,36,.12)] sm:-left-8 sm:size-38">
               <span className="font-display text-4xl leading-none italic sm:text-[42px]">
                 grow
               </span>
@@ -346,11 +378,11 @@ export function PublicWebsite() {
                 your own way
               </span>
             </div>
-            <div className="absolute -right-2 -bottom-8 hidden rounded-2xl border border-[#dce2d5] bg-[#faf8f2] px-5 py-3.5 shadow-[0_12px_35px_rgba(32,41,36,.07)] sm:block">
+            <div className="absolute -right-2 -bottom-8 hidden rounded-2xl border border-[#f3a077]/40 bg-[#faf8f2] px-5 py-3.5 shadow-[0_12px_35px_rgba(37,62,54,.1)] sm:block">
               <span className="text-xs font-semibold">
                 Here, every day is an adventure.
               </span>
-              <span className="ml-3 text-[#e78766]">✳</span>
+              <span className="ml-3 text-[#253e36]">✳</span>
             </div>
           </motion.div>
         </section>
@@ -361,26 +393,32 @@ export function PublicWebsite() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          className="scroll-mt-8 bg-[#e8eee0] px-6 py-18 sm:py-23 lg:px-12 xl:px-16"
+          className="scroll-mt-8 bg-[#dce5b9] px-6 py-18 sm:py-23 lg:px-12 xl:px-16"
         >
           <div className="mx-auto grid max-w-[1312px] gap-11 lg:grid-cols-[.7fr_1.3fr] lg:gap-20">
             <div>
               <p className="eyebrow">The Little Oak difference</p>
-              <h2 className="font-display mt-4 max-w-[480px] text-[clamp(2.8rem,4vw,4.8rem)] leading-[1.07] tracking-[-.05em]">
+              <motion.h2
+                variants={headingReveal}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.55 }}
+                className="font-display mt-4 max-w-[480px] text-[clamp(2.8rem,4vw,4.8rem)] leading-[1.07] tracking-[-.05em]"
+              >
                 Big hearts.
                 <br />
                 <em>Bright futures.</em>
-              </h2>
+              </motion.h2>
             </div>
             <div className="flex flex-col justify-end">
-              <p className="max-w-[680px] text-[20px] leading-[1.65] text-[#3c4a40] sm:text-[24px]">
+              <p className="max-w-[680px] text-[20px] leading-[1.65] text-[#59625b] sm:text-[24px]">
                 Learning feels different when children are seen, heard, and free
                 to be themselves. We make space for questions, creativity,
                 friendships, and all the beautiful in-between.
               </p>
               <a
                 href="#life"
-                className="mt-7 inline-flex w-fit items-center gap-3 border-b border-[#253e36] pb-1 text-[13px] font-bold transition hover:gap-5"
+                className="mt-7 inline-flex w-fit items-center gap-3 border-b border-[#202924] pb-1 text-[13px] font-bold transition hover:gap-5 hover:text-[#202924]"
               >
                 Get to know us <Arrow diagonal />
               </a>
@@ -400,11 +438,17 @@ export function PublicWebsite() {
             <div className="mb-10 flex flex-col justify-between gap-5 sm:mb-12 sm:flex-row sm:items-end">
               <div>
                 <p className="eyebrow">Where possibilities begin</p>
-                <h2 className="font-display mt-4 text-[clamp(2.8rem,4.5vw,5rem)] leading-[1.05] tracking-[-.055em]">
+                <motion.h2
+                  variants={headingReveal}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.55 }}
+                  className="font-display mt-4 text-[clamp(2.8rem,4.5vw,5rem)] leading-[1.05] tracking-[-.055em]"
+                >
                   Find their happy place.
-                </h2>
+                </motion.h2>
               </div>
-              <p className="max-w-[330px] text-sm leading-7 text-[#68716a]">
+              <p className="max-w-[330px] text-sm leading-7 text-[#59625b]">
                 Thoughtfully designed experiences for every stage of their
                 journey.
               </p>
@@ -419,9 +463,8 @@ export function PublicWebsite() {
               {programs.map((program) => (
                 <motion.article
                   key={program.number}
-                  variants={fadeUp}
+                  variants={cardDrift}
                   whileHover={{ y: -5 }}
-                  transition={{ duration: 0.2 }}
                   className="group flex min-h-[345px] flex-col rounded-[22px] p-7 sm:p-8"
                   style={{ backgroundColor: program.color }}
                 >
@@ -429,27 +472,30 @@ export function PublicWebsite() {
                     <span className="text-[11px] font-bold tracking-[.16em]">
                       {program.number} / {program.ages}
                     </span>
-                    <span
-                      className="font-display text-[53px] leading-[.7] font-normal"
+                    <motion.span
+                      variants={badgePop}
+                      className="flex size-14 items-center justify-center rounded-full border border-[#f3a077]/50 bg-[#faf8f2]/70 font-display text-[36px] leading-none text-[#253e36] shadow-[0_8px_24px_rgba(37,62,54,.14)]"
                       aria-hidden="true"
                     >
                       {program.icon}
-                    </span>
+                    </motion.span>
                   </div>
                   <div className="mt-auto">
                     <h3 className="font-display text-[37px] leading-none tracking-[-.045em] sm:text-[40px]">
                       {program.name}
                     </h3>
-                    <p className="mt-4 max-w-[310px] text-[14px] leading-[1.65] text-[#3f4d43]">
+                    <p className="mt-4 max-w-[310px] text-[14px] leading-[1.65] text-[#59625b]">
                       {program.description}
                     </p>
-                    <a
+                    <motion.a
                       href={`mailto:hello@littleoak.school?subject=${encodeURIComponent(`Question about ${program.name}`)}`}
                       aria-label={`Ask about ${program.name}`}
-                      className="mt-7 inline-flex size-11 items-center justify-center rounded-full border border-[#253e36]/45 transition group-hover:bg-[#253e36] group-hover:text-white"
+                      whileHover={{ scale: 1.08, rotate: 5 }}
+                      whileTap={{ scale: 0.94 }}
+                      className="mt-7 inline-flex size-11 items-center justify-center rounded-full border border-[#f3a077]/70 bg-[#faf8f2]/30 transition group-hover:bg-[#202924] group-hover:text-white"
                     >
                       <Arrow diagonal />
-                    </a>
+                    </motion.a>
                   </div>
                 </motion.article>
               ))}
@@ -463,10 +509,16 @@ export function PublicWebsite() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
-          className="scroll-mt-6 bg-[#f2f0e8] px-6 py-19 sm:py-25 lg:px-12 xl:px-16"
+          className="scroll-mt-6 bg-[#f3f4ef] px-6 py-19 sm:py-25 lg:px-12 xl:px-16"
         >
           <div className="mx-auto grid max-w-[1312px] items-center gap-12 lg:grid-cols-2 lg:gap-22">
-            <div className="relative grid grid-cols-2 items-end gap-4 pb-8">
+            <motion.div
+              variants={cardDrift}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.25 }}
+              className="relative grid grid-cols-2 items-end gap-4 pb-8"
+            >
               <img
                 src={photos.classroom}
                 alt="Young children learning through play together"
@@ -479,31 +531,38 @@ export function PublicWebsite() {
                 loading="lazy"
                 className="mb-9 aspect-[.8] w-full rounded-[20px_20px_120px_120px] object-cover"
               />
-              <div
-                className="absolute right-[6%] bottom-0 flex size-25 rotate-12 items-center justify-center rounded-full bg-[#dce5b9] font-display text-6xl text-[#253e36]"
+              <motion.div
+                variants={badgePop}
+                className="absolute right-[6%] bottom-0 flex size-25 items-center justify-center rounded-full border border-[#f3a077]/50 bg-[#f3a077] font-display text-6xl text-[#202924] shadow-[0_10px_28px_rgba(37,62,54,.18)]"
                 aria-hidden="true"
               >
                 ✳
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
             <div>
               <p className="eyebrow">More than a school</p>
-              <h2 className="font-display mt-4 text-[clamp(3rem,4.5vw,5.2rem)] leading-[1.04] tracking-[-.055em]">
+              <motion.h2
+                variants={headingReveal}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.55 }}
+                className="font-display mt-4 text-[clamp(3rem,4.5vw,5.2rem)] leading-[1.04] tracking-[-.055em]"
+              >
                 Room to learn.
                 <br />
-                Space to <em className="text-[#df8464]">be.</em>
-              </h2>
+                Space to <em className="text-[#253e36]">be.</em>
+              </motion.h2>
               <p className="mt-7 max-w-[520px] text-[16px] leading-[1.8] text-[#59625b]">
                 From muddy boots in the garden to bright ideas in the classroom,
                 our days are full of purposeful play and real-world discovery.
                 We nurture the whole child, not just the student.
               </p>
-              <div className="mt-8 grid max-w-[500px] grid-cols-2 gap-5 border-t border-[#253e36]/15 pt-7">
+              <div className="mt-8 grid max-w-[500px] grid-cols-2 gap-5 border-t border-[#202924]/15 pt-7">
                 <div>
                   <span className="font-display text-[34px] leading-none">
                     Curiosity
                   </span>
-                  <p className="mt-2 text-xs leading-5 text-[#69736a]">
+                  <p className="mt-2 text-xs leading-5 text-[#59625b]">
                     Questions are always welcome here.
                   </p>
                 </div>
@@ -511,7 +570,7 @@ export function PublicWebsite() {
                   <span className="font-display text-[34px] leading-none">
                     Connection
                   </span>
-                  <p className="mt-2 text-xs leading-5 text-[#69736a]">
+                  <p className="mt-2 text-xs leading-5 text-[#59625b]">
                     Everyone has a place to belong.
                   </p>
                 </div>
@@ -533,11 +592,17 @@ export function PublicWebsite() {
               <p className="text-[11px] font-bold tracking-[.2em] text-[#c8d8ad] uppercase">
                 Join the Little Oak family
               </p>
-              <h2 className="font-display mt-4 text-[clamp(3rem,5vw,5.7rem)] leading-[1.02] tracking-[-.055em]">
+              <motion.h2
+                variants={headingReveal}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.55 }}
+                className="font-display mt-4 text-[clamp(3rem,5vw,5.7rem)] leading-[1.02] tracking-[-.055em]"
+              >
                 Their next adventure
                 <br />
                 <em className="text-[#f3a077]">starts here.</em>
-              </h2>
+              </motion.h2>
               <p className="mt-6 max-w-[560px] text-[16px] leading-7 text-[#d2ded4]">
                 The best way to get to know us is to come see for yourself. We
                 would love to show you around and hear your story.
@@ -547,7 +612,7 @@ export function PublicWebsite() {
               href="mailto:hello@littleoak.school?subject=Visit%20Little%20Oak"
               whileHover={{ y: -3 }}
               whileTap={{ scale: 0.98 }}
-              className="inline-flex w-fit items-center gap-8 rounded-full bg-[#f3a077] px-7 py-5 text-[14px] font-bold text-[#253e36] transition hover:bg-[#ffd0ae]"
+              className="inline-flex w-fit items-center gap-8 rounded-full border border-[#f3a077]/50 bg-[#faf8f2] px-7 py-5 text-[14px] font-bold text-[#202924] shadow-[0_10px_30px_rgba(243,160,119,.2)] transition hover:bg-[#dce5b9]"
             >
               Arrange a visit <Arrow diagonal />
             </motion.a>
@@ -559,7 +624,7 @@ export function PublicWebsite() {
         <div className="mx-auto flex max-w-[1312px] flex-col justify-between gap-10 md:flex-row md:items-start">
           <div>
             <Logo light />
-            <p className="mt-5 max-w-[300px] text-[13px] leading-6 text-[#b4c4ba]">
+            <p className="mt-5 max-w-[300px] text-[13px] leading-6 text-[#c8d8ad]">
               A little place for big beginnings.
               <br />
               Growing curious minds, together.
@@ -567,7 +632,7 @@ export function PublicWebsite() {
           </div>
           <div className="flex flex-wrap gap-x-16 gap-y-7 text-[13px]">
             <div className="flex flex-col gap-3">
-              <span className="mb-1 text-[10px] font-bold tracking-[.18em] text-[#a8bba8] uppercase">
+              <span className="mb-1 text-[10px] font-bold tracking-[.18em] text-[#c8d8ad] uppercase">
                 Explore
               </span>
               <a href="#about" className="hover:underline">
@@ -581,7 +646,7 @@ export function PublicWebsite() {
               </a>
             </div>
             <div className="flex flex-col gap-3">
-              <span className="mb-1 text-[10px] font-bold tracking-[.18em] text-[#a8bba8] uppercase">
+              <span className="mb-1 text-[10px] font-bold tracking-[.18em] text-[#c8d8ad] uppercase">
                 Say hello
               </span>
               <a
@@ -599,7 +664,7 @@ export function PublicWebsite() {
             </div>
           </div>
         </div>
-        <div className="mx-auto mt-12 flex max-w-[1312px] flex-col justify-between gap-2 border-t border-white/15 pt-5 text-[11px] text-[#a8bba8] sm:flex-row">
+        <div className="mx-auto mt-12 flex max-w-[1312px] flex-col justify-between gap-2 border-t border-white/15 pt-5 text-[11px] text-[#c8d8ad] sm:flex-row">
           <span>
             © {new Date().getFullYear()} Little Oak School. Made for growing.
           </span>

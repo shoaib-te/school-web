@@ -94,7 +94,7 @@ export function SettingsPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-fit rounded-lg bg-[#314b39] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#47664e] disabled:opacity-60"
+              className="w-fit rounded-lg bg-[#202924] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#3d6052] disabled:opacity-60"
             >
               {isLoading ? 'Updating…' : 'Update password'}
             </button>

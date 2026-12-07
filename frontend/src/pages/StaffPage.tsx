@@ -103,7 +103,7 @@ export function StaffPage() {
               <button
                 type="button"
                 onClick={closeForm}
-                className="rounded-lg bg-[#314b39] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#47664e]"
+                className="rounded-lg bg-[#202924] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#3d6052]"
               >
                 Done
               </button>
@@ -199,7 +199,7 @@ export function StaffPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-fit rounded-lg bg-[#314b39] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#47664e] disabled:cursor-wait disabled:opacity-60 sm:col-span-2"
+              className="w-fit rounded-lg bg-[#202924] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#3d6052] disabled:cursor-wait disabled:opacity-60 sm:col-span-2"
             >
               {submitting ? 'Creating account…' : `Create ${accountType}`}
             </button>

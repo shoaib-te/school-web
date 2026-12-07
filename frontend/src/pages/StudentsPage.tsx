@@ -192,7 +192,7 @@ export function StudentsPage({
               <button
                 type="button"
                 onClick={closeForm}
-                className="rounded-lg bg-[#314b39] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#47664e]"
+                className="rounded-lg bg-[#202924] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#3d6052]"
               >
                 Done
               </button>
@@ -339,7 +339,7 @@ export function StudentsPage({
             <button
               type="submit"
               disabled={submitting || !classes.length || !feeTypes.length}
-              className="w-fit rounded-lg bg-[#314b39] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#47664e] disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-2"
+              className="w-fit rounded-lg bg-[#202924] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#3d6052] disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-2"
             >
               {submitting ? 'Creating student, parent & fee…' : 'Create student, parent & fee'}
             </button>
@@ -386,7 +386,7 @@ export function StudentsPage({
                 onClick={() =>
                   navigate(`/messages?recipient=${encodeURIComponent(selectedStudent.name)}`)
                 }
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#314b39] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#47664e]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#202924] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#3d6052]"
               >
                 <span className="material-symbols-rounded text-[17px]">chat</span>
                 Message student
@@ -405,14 +405,14 @@ export function StudentsPage({
                     setFeeError('')
                     setFeeFormOpen((open) => !open)
                   }}
-                  className="rounded-lg bg-[#314b39] px-3 py-2 text-[10px] font-semibold text-white hover:bg-[#47664e]"
+                  className="rounded-lg bg-[#202924] px-3 py-2 text-[10px] font-semibold text-white hover:bg-[#3d6052]"
                 >
                   {feeFormOpen ? 'Cancel' : 'Assign fee'}
                 </button>
               }
             >
               {feeFormOpen && (
-                <form onSubmit={submitFee} className="mb-4 grid gap-3 rounded-xl bg-[#f7f8f5] p-4 sm:grid-cols-3">
+                <form onSubmit={submitFee} className="mb-4 grid gap-3 rounded-xl bg-[#dce5b9] p-4 sm:grid-cols-3">
                   <label className="text-[11px] font-semibold text-[#526357]">
                     Fee type
                     <select
@@ -468,7 +468,7 @@ export function StudentsPage({
                   <button
                     type="submit"
                     disabled={feeSubmitting || !feeTypes.length}
-                    className="w-fit rounded-lg bg-[#314b39] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#47664e] disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-3"
+                    className="w-fit rounded-lg bg-[#202924] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#3d6052] disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-3"
                   >
                     {feeSubmitting ? 'Assigning…' : 'Create fee assessment'}
                   </button>

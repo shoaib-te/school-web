@@ -169,7 +169,7 @@ function TeacherAssignmentWorkspace() {
           {!classesLoading && !classesError && classSubjects.length === 0 && (
             <p className="text-xs text-[#879186] sm:col-span-2">No classes are assigned to your teacher account yet.</p>
           )}
-          <button type="submit" disabled={creating || classSubjects.length === 0} className="w-fit rounded-lg bg-[#314b39] px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-60 sm:col-span-2">
+          <button type="submit" disabled={creating || classSubjects.length === 0} className="w-fit rounded-lg bg-[#202924] px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-60 sm:col-span-2">
             {creating ? 'Publishing…' : 'Publish assignment'}
           </button>
         </form>
@@ -196,7 +196,7 @@ function TeacherAssignmentWorkspace() {
                     setGradeError('')
                     setGradeSuccess('')
                   }}
-                  className={`flex w-full items-start gap-3 py-3 text-left first:pt-0 last:pb-0 ${isSelected ? 'text-[#314b39]' : ''}`}
+                  className={`flex w-full items-start gap-3 py-3 text-left first:pt-0 last:pb-0 ${isSelected ? 'text-[#202924]' : ''}`}
                 >
                   <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f2f4ef] text-[#607462]">
                     <MaterialIcon className="text-[18px]">description</MaterialIcon>
@@ -278,7 +278,7 @@ function TeacherAssignmentWorkspace() {
               })}
               {gradeError && <p role="alert" className="text-xs text-red-700">{gradeError}</p>}
               {gradeSuccess && <p role="status" className="text-xs text-[#426645]">{gradeSuccess}</p>}
-              <button type="submit" disabled={savingGrades} className="w-fit rounded-lg bg-[#314b39] px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-60">
+              <button type="submit" disabled={savingGrades} className="w-fit rounded-lg bg-[#202924] px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-60">
                 {savingGrades ? 'Saving grades…' : 'Save grades'}
               </button>
             </form>
@@ -397,7 +397,7 @@ function LearnerAssignments() {
                         <p className="mt-3 whitespace-pre-wrap text-xs leading-5 text-[#67756a]">{String(row.description)}</p>
                       )}
                       {grade && typeof grade.feedback === 'string' && grade.feedback && (
-                        <p className="mt-3 rounded-lg bg-[#f7f8f5] px-3 py-2 text-xs text-[#526357]">
+                        <p className="mt-3 rounded-lg bg-[#dce5b9] px-3 py-2 text-xs text-[#202924]">
                           <span className="font-semibold">Teacher feedback: </span>{grade.feedback}
                         </p>
                       )}

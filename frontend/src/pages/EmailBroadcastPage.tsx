@@ -98,7 +98,7 @@ export function EmailBroadcastPage() {
                     type="checkbox"
                     checked={selectedRoles.includes(role.value)}
                     onChange={() => toggleRole(role.value)}
-                    className="accent-[#314b39]"
+                    className="accent-[#253e36]"
                   />
                   {role.label}
                 </label>
@@ -138,7 +138,7 @@ export function EmailBroadcastPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className="rounded-lg bg-[#314b39] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#47664e] disabled:opacity-60"
+            className="rounded-lg bg-[#202924] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#3d6052] disabled:opacity-60"
           >
             {isLoading ? 'Sending…' : 'Send email'}
           </button>

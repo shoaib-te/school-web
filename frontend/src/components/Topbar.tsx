@@ -35,24 +35,24 @@ export function Topbar({
     .toUpperCase()
 
   return (
-    <header className="sticky top-0 z-20 border-b border-[#e8e8e1] bg-[#fffefa]/95 backdrop-blur">
+    <header className="sticky top-0 z-20 border-b border-[#e0e6d7] bg-[#faf8f2]/95 backdrop-blur">
       <div className="flex min-h-[78px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-9">
         <div className="flex min-w-0 items-center gap-3">
           <button
             type="button"
-            className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-[#e9eae2] text-[#34483b] lg:hidden"
+            className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-[#e0e6d7] text-[#202924] lg:hidden"
             aria-label="Open navigation"
             onClick={onMenuOpen}
           >
             <MaterialIcon>menu</MaterialIcon>
           </button>
           <div className="min-w-0">
-            <p className="truncate text-[10px] font-bold tracking-[.16em] text-[#748074] uppercase">
+            <p className="truncate text-[10px] font-bold tracking-[.16em] text-[#59625b] uppercase">
               Little Oak School
-              <span className="mx-2 text-[#c1c8bb]">/</span>
+              <span className="mx-2 text-[#f3a077]">/</span>
               {role}
             </p>
-            <h1 className="mt-1 truncate font-display text-xl font-semibold tracking-[-.035em] text-[#253e36] sm:text-[22px]">
+            <h1 className="mt-1 truncate font-display text-xl font-semibold tracking-[-.035em] text-[#202924] sm:text-[22px]">
               Welcome, {userName}
             </h1>
           </div>
@@ -61,21 +61,21 @@ export function Topbar({
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <Link
             to="/"
-            className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#e8e8e1] bg-white px-3 text-[11px] font-semibold text-[#536257] transition hover:bg-[#f4f6f0]"
+            className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#e0e6d7] bg-white px-3 text-[11px] font-semibold text-[#202924] transition hover:bg-[#dce5b9]"
           >
             <MaterialIcon className="text-[18px]">language</MaterialIcon>
             <span className="hidden sm:inline">Public website</span>
           </Link>
-          <label className="hidden h-10 w-[230px] items-center gap-2 rounded-xl border border-[#e8e8e1] bg-white px-3 text-[#7b867d] md:flex">
+          <label className="hidden h-10 w-[230px] items-center gap-2 rounded-xl border border-[#e0e6d7] bg-white px-3 text-[#59625b] md:flex">
             <MaterialIcon className="text-[19px]">search</MaterialIcon>
             <input
               type="search"
               aria-label="Search students and school records"
               placeholder="Search anything..."
-              className="w-full bg-transparent text-xs text-[#26372c] outline-none placeholder:text-[#9ba39b]"
+              className="w-full bg-transparent text-xs text-[#202924] outline-none placeholder:text-[#69736a]"
               onChange={(event) => onSearch(event.target.value)}
             />
-            <span className="rounded border border-[#e8e8e1] px-1.5 py-0.5 text-[10px]">
+            <span className="rounded border border-[#e0e6d7] px-1.5 py-0.5 text-[10px]">
               /
             </span>
           </label>
@@ -83,10 +83,10 @@ export function Topbar({
           <div className="relative">
             <button
               type="button"
-              className={`relative flex size-10 items-center justify-center rounded-xl border bg-white text-[#536257] transition hover:bg-[#f4f6f0] ${
+              className={`relative flex size-10 items-center justify-center rounded-xl border bg-white text-[#202924] transition hover:bg-[#dce5b9] ${
                 notificationsOpen
-                  ? 'border-[#bdcdb8] bg-[#f4f6f0]'
-                  : 'border-[#e8e8e1]'
+                  ? 'border-[#f3a077] bg-[#dce5b9]'
+                  : 'border-[#e0e6d7]'
               }`}
               aria-label="Notifications"
               aria-expanded={notificationsOpen}
@@ -96,12 +96,12 @@ export function Topbar({
               }}
             >
               <MaterialIcon className="text-[20px]">notifications</MaterialIcon>
-              {announcements.length > 0 && <span className="absolute top-2 right-2 size-2 rounded-full border border-white bg-[#ec8865]" />}
+              {announcements.length > 0 && <span className="absolute top-2 right-2 size-2 rounded-full border border-white bg-[#253e36]" />}
             </button>
             <AnimatePresence>
               {notificationsOpen && (
                 <motion.div
-                  className="absolute top-12 right-0 z-30 w-[min(320px,calc(100vw-32px))] rounded-2xl border border-[#e7e9e1] bg-white p-4 shadow-xl"
+                  className="absolute top-12 right-0 z-30 w-[min(320px,calc(100vw-32px))] rounded-2xl border border-[#e0e6d7] bg-white p-4 shadow-[0_16px_40px_rgba(32,41,36,.12)]"
                   initial={{ opacity: 0, y: -6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
@@ -113,13 +113,13 @@ export function Topbar({
                     <button
                       type="button"
                       aria-label="Close notifications"
-                      className="flex size-7 items-center justify-center rounded-full hover:bg-[#f1f3ee]"
+                      className="flex size-7 items-center justify-center rounded-full hover:bg-[#dce5b9]"
                       onClick={() => setNotificationsOpen(false)}
                     >
                       <MaterialIcon className="text-[18px]">close</MaterialIcon>
                     </button>
                   </div>
-                  <div className="mt-3 divide-y divide-[#edf0e9]">
+                  <div className="mt-3 divide-y divide-[#e0e6d7]">
                     {announcementsLoading && <p className="py-3 text-xs text-[#788479]">Loading announcements…</p>}
                     {announcementsError && <p role="alert" className="py-3 text-xs text-red-700">{getApiErrorMessage(announcementsError)}</p>}
                     {announcements.map((announcement) => {
@@ -127,7 +127,7 @@ export function Topbar({
                       return (
                       <p
                         key={announcement.id}
-                        className="py-3 text-xs leading-5 text-[#59675c]"
+                        className="py-3 text-xs leading-5 text-[#59625b]"
                       >
                         <span className="block font-semibold">{String(item.title ?? '')}</span>
                         <span className="mt-1 block text-[10px] text-[#89948a]">{displayDate(item.publishedAt)}</span>
@@ -141,7 +141,7 @@ export function Topbar({
             </AnimatePresence>
           </div>
 
-          <span className="hidden h-8 w-px bg-[#e8e8e1] sm:block" />
+          <span className="hidden h-8 w-px bg-[#e0e6d7] sm:block" />
           <div className="relative">
             <button
               type="button"

@@ -74,7 +74,7 @@ function PortalLayout({
   }, [])
 
   return (
-    <div className="flex min-h-screen bg-[#f7f8f5] text-[#26372c]">
+    <div className="flex min-h-screen bg-[#faf8f2] text-[#202924]">
       <Sidebar
         role={role}
         userName={userName}
@@ -98,7 +98,7 @@ function PortalLayout({
             transition={{ duration: 0.22 }}
           >
             <Outlet context={portalContext} />
-            <footer className="mt-8 flex flex-col justify-between gap-2 border-t border-[#e7eae2] pt-4 text-[10px] text-[#8a958b] sm:flex-row">
+            <footer className="mt-8 flex flex-col justify-between gap-2 border-t border-[#e0e6d7] pt-4 text-[10px] text-[#59625b] sm:flex-row">
               <span>© {new Date().getFullYear()} Little Oak School</span>
               <span>School records are loaded from the backend</span>
             </footer>
